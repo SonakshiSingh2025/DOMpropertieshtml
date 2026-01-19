@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>DOM Properties Interactive Activity</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f6ff;
+            text-align: center;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            width: 420px;
+            margin: 20px auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        img {
+            width: 150px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🌟 DOM Properties Activity 🌟</h1>
+
+    <div class="box" id="box">
+        <p id="text">Hello Student!</p>
+
+        <input type="text" id="nameInput" placeholder="Enter your name">
+
+        <br><br>
+
+        <button onclick="changeText()">Change Text</button>
+        <button onclick="changeColor()">Text Color</button>
+        <button onclick="smallText()">Small Text</button>
+        <button onclick="showName()">Show Name</button>
+        <button onclick="changeBg()">Change Box BG</button>
+        <button onclick="changeImage()">Change Image</button>
+        <button onclick="disableBtn()">Disable Me</button>
+
+        <br><br>
+
+        <img id="pic" src="https://via.placeholder.com/150">
+    </div>
+
+    <script>
+        function changeText() {
+            document.getElementById("text").innerText = "You clicked the button!";
+        }
+
+        function changeColor() {
+            document.getElementById("text").style.color = "blue";
+        }
+
+        function smallText() {
+            document.getElementById("text").style.fontSize = "12px";
+        }
+
+        function showName() {
+            let name = document.getElementById("nameInput").value;
+            document.getElementById("text").innerHTML =
+                "Welcome <b>" + name + "</b>!";
+        }
+
+        function changeBg() {
+            document.getElementById("box").style.backgroundColor = "#e0ffe0";
+            document.body.style.backgroundColor = "#dbeafe";
+        }
+
+        function changeImage() {
+            document.getElementById("pic").src =
+                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAlo9iQ9yztfOpI6aUwOQ0X_O_i9elU88jWQ&s";
+        }
+
+        function disableBtn() {
+            event.target.disabled = true;
+            event.target.innerText = "Disabled";
+        }
+    </script>
+
+</body>
+
+</html>
